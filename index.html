@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Azur Ultimate | Master Command Suite v6.4</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --bg: #020617; --sidebar: #0f172a; --card: #1e293b;
+            --text: #f1f5f9; --dim: #64748b; --gold: #fbbf24;
+            --blue: #38bdf8; --green: #10b981; --purple: #a855f7;
+            --ai-glow: #6366f1;
+        }
+
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; overflow-x: hidden; }
+        .sidebar { width: 240px; height: 100vh; background: var(--sidebar); padding: 25px; position: fixed; border-right: 1px solid #334155; }
+        .main { margin-left: 290px; padding: 30px; width: calc(100% - 330px); }
+
+        /* AI Master Terminal - Sits above everything else */
+        .ai-master-box { 
+            background: linear-gradient(145deg, #1e293b, #0f172a); 
+            border: 1px solid var(--ai-glow); 
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+            padding: 15px; border-radius: 12px; margin-bottom: 25px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        /* Modern Grid Layout (Standard v6.3) */
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px; }
+        .card { background: var(--card); padding: 18px; border-radius: 12px; border: 1px solid #334155; }
+
+        /* Smart Sections (Standard v6.3) */
+        .row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .box { background: var(--card); padding: 20px; border-radius: 15px; border: 1px solid #334155; }
+
+        /* Quick Templates */
+        .template-btn { 
+            background: #334155; color: white; border: none; padding: 8px; 
+            border-radius: 5px; cursor: pointer; margin-bottom: 8px; width: 100%; text-align: left; font-size: 0.8rem;
+        }
+        .template-btn:hover { background: var(--blue); }
+
+        /* Edible Styles */
+        [contenteditable="true"] { outline: none; border-radius: 4px; padding: 2px; }
+        [contenteditable="true"]:hover { background: rgba(255,255,255,0.05); }
+
+        .btn-ss { background: var(--gold); color: black; padding: 12px 25px; border-radius: 8px; font-weight: bold; border:none; cursor:pointer; }
+        .btn-ai { background: transparent; border: 1px solid var(--ai-glow); color: var(--ai-glow); padding: 8px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.8rem; }
+        .btn-ai:hover { background: var(--ai-glow); color: white; }
+    </style>
+</head>
+<body id="dashboard-body">
+
+<div class="sidebar">
+    <h2 style="color:var(--gold)" contenteditable="true">AZUR HQ</h2>
+    <div style="margin-top: 40px; font-size: 0.9rem; line-height: 2.5;">
+        <p style="color:var(--ai-glow); font-weight: bold;">🤖 Master AI</p> <p style="color:var(--blue)">🚀 Growth Terminal</p>
+        <p style="opacity:0.6">📋 Lead Pipeline</p>
+        <p style="opacity:0.6">🎟️ Discount Hub</p>
+        <p style="opacity:0.6">📞 Meeting Room</p>
+    </div>
+</div>
+
+<div class="main">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1 contenteditable="true">Ultimate Command Suite v6.4</h1>
+        <button class="btn-ss" onclick="takeScreenshot()">📸 SAVE FULL REPORT</button>
+    </div>
+
+    <div class="ai-master-box">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <div style="font-size: 1.5rem;">🤖</div>
+            <div>
+                <h4 style="margin:0; color:var(--blue);">Azur AI | Intelligent Manager</h4>
+                <p id="ai-text" style="color:var(--dim); font-size: 0.8rem; margin: 3px 0;" contenteditable="true">"Based on current data (Reach 134, Leads 12), I suggest optimizing Discord onboarding."</p>
+            </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn-ai" onclick="generateIdea()">✨ NEW CONTENT IDEA</button>
+            <button class="btn-ai" style="border-color:var(--dim); color:var(--dim);" onclick="analyzeLeads()">🔍 ANALYZE LEADS</button>
+        </div>
+    </div>
+
+    <div class="grid-4">
+        <div class="card">
+            <div style="font-size: 0.7rem; color: var(--dim);">WEEKLY REACH</div>
+            <div style="font-size: 1.8rem; font-weight: bold;" contenteditable="true">134</div>
+            <div style="color:var(--green); font-size: 0.7rem;">+12% Trending Up</div>
+        </div>
+        <div class="card">
+            <div style="font-size: 0.7rem; color: var(--dim);">ACTIVE LEADS</div>
+            <div style="font-size: 1.8rem; font-weight: bold; color: var(--gold);" contenteditable="true">12</div>
+            <div style="color:var(--blue); font-size: 0.7rem;">3 Needs DM Fauran</div>
+        </div>
+        <div class="card">
+            <div style="font-size: 0.7rem; color: var(--dim);">MARKET SENTIMENT</div>
+            <div style="font-size: 1.5rem; font-weight: bold; color: var(--purple);" contenteditable="true">Positive</div>
+            <div style="color:var(--dim); font-size: 0.7rem;">Based on 14 Comments</div>
+        </div>
+        <div class="card">
+            <div style="font-size: 0.7rem; color: var(--dim);">GOAL PROGRESS</div>
+            <div style="font-size: 1.8rem; font-weight: bold; color: var(--green);" contenteditable="true">85%</div>
+            <div style="color:var(--dim); font-size: 0.7rem;">June Milestone</div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="box" style="display: flex; flex-direction: column; gap: 15px;">
+            <div style="background: #000; border-radius: 12px; height: 250px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--blue);">
+                <div style="text-align:center;">
+                    <h3 style="margin:0;">Live Connection</h3>
+                    <p style="color:var(--dim); font-size:0.8rem;">Secure Terminal Active</p>
+                    <button style="background:var(--blue); border:none; padding:8px 20px; border-radius:5px; font-weight:bold; cursor:pointer;" onclick="alert('Connecting...')">START CALL</button>
+                </div>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <div class="box" style="background: rgba(255,255,255,0.03); padding: 10px;">
+                    <h4 style="margin:0; color:var(--gold); font-size:0.8rem;">Upcoming Task</h4>
+                    <p contenteditable="true" style="font-size:0.8rem; margin:5px 0;">Post Tech Video at 4 PM</p>
+                </div>
+                <div class="box" style="background: rgba(255,255,255,0.03); padding: 10px;">
+                    <h4 style="margin:0; color:var(--blue); font-size:0.8rem;">Lead Tip</h4>
+                    <p contenteditable="true" style="font-size:0.8rem; margin:5px 0;">Reply to Sarah in Discord</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="box">
+            <h3 style="margin-top:0; color:var(--gold);">Quick Actions</h3>
+            <p style="font-size: 0.7rem; color: var(--dim);">Click to Copy Message Templates:</p>
+            
+            <button class="template-btn" onclick="copyText('Hi Arina, I have updated the dashboard with the latest LinkedIn metrics. Reach is up by 12%!')">📢 Send Daily Update to Arina</button>
+            <button class="template-btn" onclick="copyText('Thank you for your interest! Our team will contact you shortly.')">💬 Reply to New Lead</button>
+            <button class="template-btn" onclick="copyText('Weekly Report: Reach 134, Leads 12, Goal 85%. Overall sentiment is positive.')">📊 Copy Weekly Report</button>
+            
+            <hr style="border:0.5px solid #334155; margin: 15px 0;">
+            
+            <h3 style="color:var(--blue); font-size: 1rem;">Coupon Quick-View</h3>
+            <div style="font-size: 0.8rem; background: #0f172a; padding: 10px; border-radius: 8px;">
+                <p>Code: <b contenteditable="true" style="color:var(--gold)">AZUR2026</b></p>
+                <p>Status: <span class="status-badge" style="background: #064e3b; color: var(--green);">LIVE</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="box" style="margin-top: 20px;">
+        <h3 style="margin:0; color:var(--purple);">Market Intelligence & Strategy</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+            <div style="font-size: 0.85rem; color: var(--dim); border-right: 1px solid #334155; padding-right: 20px;">
+                <p><b>Target Audience:</b> Small Biz Owners in Germany</p>
+                <p contenteditable="true"><b>Focus:</b> Emphasize "Low Cost - High Security" in next post.</p>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--dim);">
+                <p><b>Growth Recommendation:</b></p>
+                <p contenteditable="true" style="color:var(--blue);">🚀 Increase Engagement by replying to 'Expat' group comments.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function generateIdea() {
+        const ideas = [
+            "Write a post about Private Health Insurance benefits.",
+            "Testimonial from a happy Discord member.",
+            "Myth-buster about German business setup rules."
+        ];
+        const randomIdea = ideas[Math.floor(Math.random() * ideas.length)];
+        document.getElementById('ai-text').innerText = `"AI Recommendation: ${randomIdea}"`;
+    }
+
+    function analyzeLeads() {
+        alert("AI Analysis: Focus on speed of reply in Discord Vetting channel.");
+    }
+
+    function takeScreenshot() {
+        const element = document.getElementById('dashboard-body');
+        html2canvas(element).then((canvas) => {
+            const link = document.createElement('a');
+            link.download = 'Azur_Ultimate_AI_Report.png';
+            link.href = canvas.toDataURL();
+            link.click();
+            alert('Ultimate AI Report Saved!');
+        });
+    }
+
+    function copyText(text) {
+        navigator.clipboard.writeText(text);
+        alert('Message Copied to Clipboard!');
+    }
+</script>
+
+</body>
+</html>
